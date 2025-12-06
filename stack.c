@@ -1,6 +1,23 @@
 #include "stack.h"
 #include <stdlib.h>
 
+void stack_push(stack_t *stack, void *obj) {
+    if (stack->count == stack->capacity) {
+        stack->capacity *= 2;
+        void** new_data = realloc(stack->data, stack->capacity * sizeof(void *));
+
+        if (!new_data) {
+            stack->capacity /= 2;
+            exit(1);
+        }
+
+        stack->data = new_data;
+    }
+
+    stack->data[stack->count] = obj;
+    stack->count++;
+}
+
 stack_t *stack_new(const size_t capacity) {
     stack_t *stack = malloc(sizeof(stack_t));
 
