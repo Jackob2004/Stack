@@ -9,7 +9,7 @@ typedef struct Stack {
 } stack_t;
 
 stack_t *stack_new(size_t capacity);
-void stack_push(stack_t *stack, void *obj);
+bool stack_push(stack_t *stack, void *obj);
 void *stack_pop(stack_t *stack);
 void *stack_peek(const stack_t *stack);
 void stack_free(stack_t *stack);

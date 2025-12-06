@@ -1,16 +1,30 @@
 #include "stack.h"
+
+#include <assert.h>
 #include <stdlib.h>
 
+/**
+ *
+ * @param stack stack this function operates on
+ * @return void pointer, null when stack length is 0
+ */
 void *stack_peek(const stack_t *stack) {
+    assert(stack != NULL);
     if (stack->count == 0) return NULL;
 
     return stack->data[stack->count-1];
 }
 
 bool stack_is_empty(const stack_t *stack) {
+    assert(stack != NULL);
     return stack->count == 0;
 }
 
+/**
+ *
+ * Function expects caller to free individual objects the pointers point to
+ * @param stack stack this function operates on
+ */
 void stack_free(stack_t *stack) {
     if (!stack) return;
 
@@ -21,21 +35,34 @@ void stack_free(stack_t *stack) {
     free(stack);
 }
 
+/**
+ *
+ * @param stack stack this function operates on
+ * @return void pointer, null when stack length is 0
+ */
 void *stack_pop(stack_t *stack) {
+    assert(stack != NULL);
     if (stack->count == 0) return NULL;
 
     stack->count--;
     return stack->data[stack->count];
 }
 
-void stack_push(stack_t *stack, void *obj) {
+/**
+ *
+ * @param stack stack this function operates on
+ * @param obj void pointer to push onto the stack
+ * @return true on success, false on failure
+ */
+bool stack_push(stack_t *stack, void *obj) {
+    assert(stack != NULL);
     if (stack->count == stack->capacity) {
         stack->capacity *= 2;
         void** new_data = realloc(stack->data, stack->capacity * sizeof(void *));
 
         if (!new_data) {
             stack->capacity /= 2;
-            exit(1);
+            return false;
         }
 
         stack->data = new_data;
@@ -43,9 +70,16 @@ void stack_push(stack_t *stack, void *obj) {
 
     stack->data[stack->count] = obj;
     stack->count++;
+    return true;
 }
 
+/**
+ *
+ * @param capacity initial capacity
+ * @return newly created stack struct, null on failure or setting capacity to 0
+ */
 stack_t *stack_new(const size_t capacity) {
+    if (capacity == 0) return NULL;
     stack_t *stack = malloc(sizeof(stack_t));
 
     if (!stack) return NULL;
