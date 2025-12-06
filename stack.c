@@ -1,6 +1,12 @@
 #include "stack.h"
 #include <stdlib.h>
 
+void *stack_peek(const stack_t *stack) {
+    if (stack->count == 0) return NULL;
+
+    return stack->data[stack->count-1];
+}
+
 bool stack_is_empty(const stack_t *stack) {
     return stack->count == 0;
 }

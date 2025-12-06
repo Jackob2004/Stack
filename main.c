@@ -19,6 +19,8 @@ int main(void) {
     stack_push(stack, val2);
     stack_push(stack, val3);
 
+    printf("%d\n", *((int *)stack_peek(stack)));
+
     while (!stack_is_empty(stack)) {
         int *value = stack_pop(stack);
         printf("%d\n", *value);
