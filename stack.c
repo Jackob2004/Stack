@@ -1,6 +1,10 @@
 #include "stack.h"
 #include <stdlib.h>
 
+bool stack_is_empty(const stack_t *stack) {
+    return stack->count == 0;
+}
+
 void stack_free(stack_t *stack) {
     if (!stack) return;
 
