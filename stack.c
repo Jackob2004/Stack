@@ -1,6 +1,16 @@
 #include "stack.h"
 #include <stdlib.h>
 
+void stack_free(stack_t *stack) {
+    if (!stack) return;
+
+    if (stack->data) {
+        free(stack->data);
+    }
+
+    free(stack);
+}
+
 void *stack_pop(stack_t *stack) {
     if (stack->count == 0) return NULL;
 
